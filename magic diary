@@ -1,0 +1,23 @@
+import tkinter as tk
+from tkinter import messagebox
+
+def save_note():
+    text = text_box.get("1.0", tk.END)
+    with open("magic_diary.txt", "a") as file:
+        file.write(text + "\n---\n")
+    messagebox.showinfo("Збережено", "Запис додано до щоденника")
+    text_box.delete("1.0", tk.END)
+
+root = tk.Tk()
+root.title("Щоденник мага")
+
+label = tk.Label(root, text="Запис заклинання:", font=("Arial", 14))
+label.pack()
+
+text_box = tk.Text(root, height=10, width=40)
+text_box.pack()
+
+save_button = tk.Button(root, text="Зберегти заклинання", command=save_note)
+save_button.pack(pady=10)
+
+root.mainloop()
